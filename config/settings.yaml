@@ -1,0 +1,189 @@
+# Story Generation Configuration
+story_generation:
+  temperature: 0.7
+  max_tokens: 2000
+  language: tr
+  age_group: "0-6"
+  
+  # Content guidelines for kids
+  guidelines:
+    - no_violence: true
+    - no_scary_content: true
+    - positive_messages: true
+    - moral_lessons: true
+    - simple_vocabulary: true
+    - repetitive_patterns: true  # Kids love repetition
+  
+  # Story templates
+  templates:
+    fantasy:
+      prefix: "Bir zamanlar, çok uzak bir diyarda..."
+      elements: ["magic", "adventure", "friendship", "discovery"]
+      duration_factor: 1.0
+    
+    adventure:
+      prefix: "Tanı beni, adım macera çağırır..."
+      elements: ["exploration", "nature", "animals", "learning"]
+      duration_factor: 0.9
+    
+    nature:
+      prefix: "Kütüphane açılmıştır doğaya..."
+      elements: ["animals", "seasons", "growth", "habitat"]
+      duration_factor: 0.85
+    
+    educational:
+      prefix: "Bilginin kapısını aç..."
+      elements: ["learning", "science", "discovery", "questions"]
+      duration_factor: 1.1
+
+# Scene Configuration
+scene_processing:
+  # Scene duration (seconds)
+  min_scene_duration: 3
+  max_scene_duration: 10
+  
+  # Scene structure
+  scene_structure:
+    opening: 5  # seconds
+    main_content: variable
+    resolution: 5  # seconds
+  
+  # Dialog ratio (speech per scene)
+  speech_percentage: 80
+  silence_percentage: 20
+
+# Image Generation
+image_generation:
+  provider: openai  # openai, unsplash, local
+  size: "1280x720"
+  
+  style_keywords:
+    - "children illustration"
+    - "soft colors"
+    - "friendly characters"
+    - "warm lighting"
+    - "dreamlike"
+    - "storybook art style"
+  
+  # Fallback to stock images
+  fallback_enabled: true
+  unsplash_query_builder: true
+
+# Text-to-Speech
+tts:
+  voice_selection:
+    default: "Rachel"  # Warm, soft voice
+    fallback: "Charlotte"  # Alternative
+  
+  # Voice settings
+  stability: 0.5  # 0-1, higher = more consistent
+  similarity_boost: 0.75  # 0-1, higher = more similar
+  
+  # Processing
+  chunk_size: 500  # characters per request
+  language: tr  # Turkish
+  
+  # Age-appropriate settings
+  speech_rate: 0.9  # Slower for young children
+  pause_duration: 0.3  # Between sentences
+
+# Video Rendering
+video_rendering:
+  fps: 30
+  resolution: "1280x720"  # 16:9 for YouTube
+  bitrate: "5000k"
+  codec: "h264"
+  preset: "medium"  # ultrafast, superfast, fast, medium, slow
+  
+  # Audio
+  audio_codec: "aac"
+  audio_bitrate: "128k"
+  
+  # Filters
+  filters:
+    brightness: 1.0  # Slightly brighter for kids
+    contrast: 1.05
+    saturation: 1.1  # More colorful
+
+# Subtitle Configuration
+subtitles:
+  format: "srt"
+  font_size: 24
+  font_color: "white"
+  background_color: "black"
+  background_opacity: 0.7
+  
+  # Timing
+  max_chars_per_line: 42
+  min_subtitle_duration: 1.0
+  max_subtitle_duration: 5.0
+
+# Thumbnail Generation
+thumbnail:
+  size: "1280x720"  # YouTube standard
+  
+  # Layout
+  text_position: "bottom"
+  text_size: 60
+  text_color: "white"
+  
+  # Design
+  background_blur: true
+  border_radius: 20
+  shadow: true
+  
+  # Branding
+  add_logo: false
+  logo_position: "top-right"
+
+# Output Configuration
+output:
+  formats:
+    - mp4
+    - srt
+    - png  # thumbnail
+  
+  # Naming
+  filename_pattern: "{date}_{title_slug}"
+  
+  # Metadata
+  include_metadata: true
+  metadata_format: json
+
+# Logging
+logging:
+  level: INFO
+  format: json
+  handlers:
+    - console
+    - file
+  file_rotation: "500 MB"
+  retention: 30  # days
+
+# Performance
+performance:
+  parallel_workers: 3
+  cache_enabled: true
+  cache_ttl: 86400  # 24 hours
+  
+  # Timeouts
+  api_timeout: 30  # seconds
+  video_processing_timeout: 600  # 10 minutes
+
+# YouTube Optimization
+youtube:
+  title_max_length: 60
+  description_max_length: 5000
+  tags_max_count: 30
+  
+  # SEO
+  tags:
+    - "bedtime stories"
+    - "kids stories"
+    - "sleep stories"
+    - "children"
+    - "lullaby"
+  
+  category: "22"  # People & Blogs
+  language: "tr"  # Turkish
+  made_for_kids: true

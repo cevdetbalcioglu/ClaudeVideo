@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  bedtime-stories:
+    build: .
+    container_name: bedtime-stories-generator
+    
+    # Environment variables
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      ELEVEN_LABS_API_KEY: ${ELEVEN_LABS_API_KEY}
+      OPENAI_MODEL: gpt-4-turbo
+      LOG_LEVEL: INFO
+    
+    # Volume mounts
+    volumes:
+      - ./output:/app/output           # All outputs persist
+      - ./config:/app/config           # Configuration
+      - ${HOME}/.cache:/app/.cache     # Cache external models
+    
+    # Keep container running
+    stdin_open: true
+    tty: true
+    
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 4G
+        reservations:
+          cpus: '1'
+          memory: 2G
+
+volumes:
+  output:
+    driver: local

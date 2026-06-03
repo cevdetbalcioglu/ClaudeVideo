@@ -1,0 +1,41 @@
+2026-06-03 09:22:32 | INFO     | 🌙 Starting Bedtime Stories Generator
+2026-06-03 09:22:32 | ERROR    | Client.__init__() got an unexpected keyword argument 'proxies'
+Traceback (most recent call last):
+
+  File "D:\Claude-VideoGenerate\files\main.py", line 342, in <module>
+    cli()
+
+  File "D:\Claude-VideoGenerate\files\venv\Lib\site-packages\click\core.py", line 1157, in __call__
+    return self.main(*args, **kwargs)
+  File "D:\Claude-VideoGenerate\files\venv\Lib\site-packages\click\core.py", line 1078, in main
+    rv = self.invoke(ctx)
+  File "D:\Claude-VideoGenerate\files\venv\Lib\site-packages\click\core.py", line 1688, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+  File "D:\Claude-VideoGenerate\files\venv\Lib\site-packages\click\core.py", line 1434, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+  File "D:\Claude-VideoGenerate\files\venv\Lib\site-packages\click\core.py", line 783, in invoke
+    return __callback(*args, **kwargs)
+
+  File "D:\Claude-VideoGenerate\files\main.py", line 299, in interactive
+    generate.invoke(ctx)
+
+  File "D:\Claude-VideoGenerate\files\venv\Lib\site-packages\click\core.py", line 1434, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+  File "D:\Claude-VideoGenerate\files\venv\Lib\site-packages\click\core.py", line 783, in invoke
+    return __callback(*args, **kwargs)
+
+> File "D:\Claude-VideoGenerate\files\main.py", line 129, in generate
+    pipeline = VideoPipeline()
+
+  File "D:\Claude-VideoGenerate\files\src\pipeline.py", line 31, in __init__
+    self.story_generator = StoryGenerator()
+
+  File "D:\Claude-VideoGenerate\files\src\story_generator.py", line 40, in __init__
+    self.client = openai.OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
+  File "D:\Claude-VideoGenerate\files\venv\Lib\site-packages\openai\_client.py", line 107, in __init__
+    super().__init__(
+  File "D:\Claude-VideoGenerate\files\venv\Lib\site-packages\openai\_base_client.py", line 746, in __init__
+    self._client = http_client or httpx.Client(
+
+TypeError: Client.__init__() got an unexpected keyword argument 'proxies'
